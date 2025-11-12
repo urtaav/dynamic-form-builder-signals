@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormField } from '../../../models/field';
 @Component({
   selector: 'app-text-field',
@@ -8,7 +8,7 @@ import { FormField } from '../../../models/field';
   template: `
     <mat-form-field class="w-full">
       <mat-label>{{field().label}}</mat-label>
-      <input matInput [type]="field().inputType || 'text'" [required]="field().required"/>
+      <input  matInput  [type]="field().inputType || 'text'" [required]="field().required"/>
     </mat-form-field>
   `,
   styles: ``,

@@ -5,7 +5,20 @@ export interface FieldTypeDefinition {
     label: string;
     icon: string;
     defaultConfig: any;
+    settingsConfig:FieldSettingsDefinition[];
     component: Type<unknown>;
+}
+
+export interface FieldSettingsDefinition {
+    type: 'text' | 'number' | 'checkbox' | 'select' | 'radio';
+    key:string;
+    label: string;
+    options?: OptionItem[];
+}
+
+export interface OptionItem {
+    label: string;
+    value: string;
 }
 
 export interface FormField {

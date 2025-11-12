@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FieldTypes } from '../../services/field-types';
 import { FieldButton } from './field-button/field-button';
-import { DragDropModule } from '@angular/cdk/drag-drop';
+import { CdkDrag, DragDropModule } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-form-elements-menu',
@@ -12,7 +12,8 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
       <div class="flex flex-col gap-4 elements-menu" 
         cdkDropList 
         cdkDropListSortingDisabled="true"
-        [cdkDropListData]="'field-selector'">
+        [cdkDropListData]="'field-selector'"
+        [cdkDropListEnterPredicate]="noDropAllowed">
          @for (type of fieldTypes; track type.type) {
             <app-field-button [field]="type"/>
           }
@@ -24,5 +25,9 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 export class FormElementsMenu {
   fieldTypesService = inject(FieldTypes);
   fieldTypes = this.fieldTypesService.getAllFieldTypes();
+
+  noDropAllowed(item: CdkDrag<any>) {
+    return false;
+  }
 
 }
