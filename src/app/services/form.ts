@@ -11,10 +11,10 @@ export class Form {
   private _selectedFieldId = signal<string | null>(null);
   public readonly rows = this._rows.asReadonly();
 
-  public readonly selectedFieldId = computed(() => 
+  public readonly selectedFieldId = computed(() =>
     this._rows()
-    .flatMap(row => row.fields)
-    .find(f => f.id === this._selectedFieldId())
+      .flatMap(row => row.fields)
+      .find(f => f.id === this._selectedFieldId())
   );
 
 
@@ -99,8 +99,17 @@ export class Form {
     this._rows.set(newRows);
   }
 
-  setSelectedField(fieldId: string){
-    console.log("setSelectedField",fieldId)
+  setSelectedField(fieldId: string) {
+    console.log("setSelectedField", fieldId)
     this._selectedFieldId.set(fieldId);
+  }
+
+  updateField(fieldId: string, data: Partial<FormField>) {
+    const rows = this._rows();
+    const newRows = rows.map(row => ({
+      ...row,
+      fields: row.fields.filter(f => f.id === fieldId ? { ...f, data } : f)
+    }));
+    this._rows.set(newRows);
   }
 }
