@@ -5,13 +5,13 @@ export interface FieldTypeDefinition {
     label: string;
     icon: string;
     defaultConfig: any;
-    settingsConfig:FieldSettingsDefinition[];
+    settingsConfig: FieldSettingsDefinition[];
     component: Type<unknown>;
 }
 
 export interface FieldSettingsDefinition {
-    type: 'text' | 'number' | 'checkbox' | 'select' | 'radio';
-    key:string;
+    type: 'text' | 'number' | 'checkbox' | 'select' | 'radio' | 'dynamic-options';
+    key: string;
     label: string;
     options?: OptionItem[];
 }
@@ -26,5 +26,7 @@ export interface FormField {
     type: string;
     label: string;
     required: boolean;
-    inputType? : string;
+    inputType?: string;
+    placeholder?: string;
+    options?: OptionItem[];
 }

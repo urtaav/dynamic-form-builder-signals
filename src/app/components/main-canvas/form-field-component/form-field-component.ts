@@ -11,7 +11,7 @@ import { FieldPreview } from "../field-preview/field-preview";
   imports: [TitleCasePipe, MatButtonModule, MatIconModule, FieldPreview],
   template: `
     <div class="bg-white p-4 pt-1 rounded-lg shadow-sm border border-gray-200 hover:border-black cursor-pointer"
-    [class]="formService.selectedFieldId()?.id === field().id ? '!border-black' : ''"
+    [class]="formService.selectedField()?.id === field().id ? '!border-black' : ''"
     (click)="formService.setSelectedField(field().id)">
       <div class="flex items-center justify-between mb-1">
         <span class="text-sm">{{field().type | titlecase}}</span>
