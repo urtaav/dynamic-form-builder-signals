@@ -6,10 +6,11 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Form } from './services/form';
+import { AcuseViewerComponent } from './acuse-viewer/acuse-viewer';
 
 @Component({
   selector: 'app-root',
-  imports: [FormElementsMenu, MainCanvas, FieldSettings, DragDropModule,MatButtonModule,MatIconModule],
+  imports: [FormElementsMenu, MainCanvas, FieldSettings, DragDropModule,MatButtonModule,MatIconModule,AcuseViewerComponent],
   template: `
     <div class="flex flex-col h-screen bg-gray-100 px-4">
       <div class="flex flex-col gap-1 items-center justify-center py-10">
@@ -30,6 +31,8 @@ import { Form } from './services/form';
         </button>
       </div>
     </div>
+
+    <app-acuse-viewer></app-acuse-viewer>
   `,
   styles: [],
 })
